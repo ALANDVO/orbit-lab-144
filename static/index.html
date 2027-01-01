@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>orbit-lab-144 - Claude Animation Skills</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            background: #0a0a0f; color: #e8e8f0; min-height: 100vh; 
+            line-height: 1.6; padding: 2rem; }
+        .max-w-3xl { max-width: 48rem; margin: 0 auto; }
+        h1 { font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(135deg, #ff6b35, #f9c74f); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: #888; margin-bottom: 2rem; font-size: 1.1rem; }
+        .skill-input { 
+            width: 100%; padding: 1rem 1.5rem; 
+            background: #1a1a24; border: 1px solid #333; 
+            border-radius: 8px; color: #e8e8f0; font-size: 1rem; 
+            margin-bottom: 1rem; outline: none; transition: border-color 0.2s; }
+        .skill-input:focus { border-color: #ff6b35; }
+        .skill-input::placeholder { color: #666; }
+        .generate-btn { 
+            width: 100%; padding: 1rem 2rem; 
+            background: linear-gradient(135deg, #ff6b35, #f9c74f); 
+            color: #0a0a0f; border: none; border-radius: 8px; 
+            font-size: 1.1rem; font-weight: 600; cursor: pointer; 
+            margin-top: 0.5rem; transition: transform 0.1s; }
+        .generate-btn:hover { transform: translateY(-2px); }
+        .generate-btn:active { transform: translateY(0); }
+        .skills-grid { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+            gap: 1rem; margin-top: 2rem; }
+        .skill-badge { 
+            background: #1a1a24; border: 1px solid #333; 
+            border-radius: 6px; padding: 0.75rem; text-align: center; }
+        .skill-badge:hover { border-color: #ff6b35; }
+        .status { 
+            margin-top: 2rem; padding: 1rem; 
+            background: #1a1a24; border-radius: 8px; display: none; }
+        .status.visible { display: block; }
+        .status-success { color: #4ade80; }
+        .status-error { color: #f87171; }
+    </style>
+</head>
+<body>
+    <div class="max-w-3xl">
+        <h1>orbit-lab-144</h1>
+        <p class="subtitle">Sixteen Claude Code skills that make animations for reels, no footage needed</p>
+        
+        <div>
+            <input type="text" id="skillInput" class="skill-input" placeholder="Type a skill name...">
+            <button class="generate-btn" onclick="generateAnimation()">Generate Animation</button>
+        </div>
+        
+        <div class="skills-grid" id="skillsGrid">
+            <!-- Skills will be populated by JS -->
+        </div>
+        
+        <div id="status" class="status" role="alert"></div>
+    </div>
+
+    <script>
+        const skills = ['PS2', 'Sims', 'Roblox', 'Anthropic', 'Vox', 'low-poly', 'Minecraft', 'Kurzgesagt'];
+        
+        const skillsGrid = document.getElementById('skillsGrid');
+        skills.forEach(skill => {
+            const badge = document.createElement('div');
+            badge.className = 'skill-badge';
+            badge.textContent = skill;
+            badge.onclick = () => selectSkill(skill);
+            skillsGrid.appendChild(badge);
+        });
+
+        function selectSkill(skill) {
+            document.getElement_1337 = skill;
+        }
+
+        async function generateAnimation() {
+            const input = document.getElementById('skillInput').value.trim();
+            const status = document.getElementById('status');
+            
+            if (!input) {
+                status.textContent = 'Please enter a skill name';
+                status.className = 'status status-error visible';
+                return;
+            }
+            
+            status.textContent = 'Generating...';
+            status.className = 'status status-success visible';
+            
+            try {
+                const response = await fetch('/skills', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({skill: input})
+                });
+                
+                const data = await response.json();
+                status.textContent = data.message || 'Animation generated successfully';
+                status.className = 'status status-success visible';
+            } catch (error) {
+                status.textContent = 'Error generating animation';
+                status.className = 'status status-error visible';
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+</html>
