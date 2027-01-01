@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "current_feature": "animation-generation",
+  "features": [
+    {
+      "id": "setup",
+      "title": "Project scaffolding",
+      "status": "done",
+      "acceptance": [
+        "Python project structure with FastAPI",
+        "Project can be installed with pip",
+        "Basic project layout established"
+      ],
+      "implementation": [
+        "src/orbit_lab_144/__init__.py",
+        "src/orbit_lab_144/app.py",
+        "pyproject.toml"
+      ],
+      "tests": []
+    },
+    {
+      "id": "skill-selector",
+      "title": "Skill selection UI",
+      "status": "done",
+      "acceptance": [
+        "User can type a skill name and see available skills",
+        "Skill list displays sixteen Claude animation skills"
+      ],
+      "implementation": [
+        "static/index.html with skill list",
+        "CSS styling",
+        "FastAPI /skills endpoint"
+      ],
+      "tests": []
+    },
+    {
+      "id": "animation-generation",
+      "title": "Animation generation",
+      "status": "in_progress",
+      "acceptance": [
+        "User inputs skill name and idea, generates animation",
+        "Output produces animation data"
+      ],
+      "implementation": [
+        "FastAPI /skills endpoint with animation triggering",
+        "Integration with skill selection UI"
+      ],
+      "tests": []
+    },
+    {
+      "id": "windows-support",
+      "title": "Windows Support",
+      "status": "planned",
+      "acceptance": [
+        "Package works on Windows platforms",
+        "Installation works without Linux VM"
+      ],
+      "implementation": [],
+      "tests": []
+    }
+  ]
+}
